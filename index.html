@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Фотографії Харкова та генератор таблиці з випадковими числами.">
+  <title>Харків</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <dialog id="interval-dialog" aria-labelledby="dialog-title">
+    <form id="interval-form" method="dialog">
+      <h2 id="dialog-title">Інтервал зміни фото</h2>
+      <label for="interval-input">Через скільки секунд змінювати фото:</label>
+      <input type="number" id="interval-input" min="1" step="1" value="3" required>
+      <p id="interval-error" class="error" role="alert"></p>
+      <button type="submit">Почати</button>
+    </form>
+  </dialog>
+
+  <header>
+    <div class="header-inner">
+      <p class="logo">Харків</p>
+    </div>
+  </header>
+
+  <main>
+    <h1>Харків у фотографіях і числах</h1>
+
+    <section aria-labelledby="slider-title">
+      <h2 id="slider-title">Фотографії Харкова</h2>
+      <figure class="slider">
+        <img id="slider-image"
+             src="https://commons.wikimedia.org/wiki/Special:FilePath/Dormition_Cathedral,_Kharkiv_-_04.jpg?width=600"
+             width="600" height="899"
+             alt="Успенський собор у Харкові з високою дзвіницею">
+        <figcaption id="slider-caption">Успенський собор. Фото: Serhii Bobok, CC BY-SA 4.0</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="table-title">
+      <h2 id="table-title">Таблиця випадкових чисел</h2>
+      <form id="range-form" class="range-form">
+        <div class="field">
+          <label for="min-input">Мінімум:</label>
+          <input type="number" id="min-input" step="1" value="1" required>
+        </div>
+        <div class="field">
+          <label for="max-input">Максимум:</label>
+          <input type="number" id="max-input" step="1" value="100" required>
+        </div>
+        <button type="submit">Згенерувати</button>
+      </form>
+      <p class="note">Генератор допомагає спланувати прогулянку Харковом: оберіть діапазон, і кожне число в таблиці покаже, скільки хвилин провести в черговому куточку міста. Шахові кольори нагадують про те, що і вдень і вночі місто живе й працює.</p>
+      <p id="range-error" class="error" role="alert"></p>
+      <div class="table-wrapper">
+        <table id="random-table">
+          <caption>Таблиця 10×10</caption>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Лабораторна робота №4. 2026.</p>
+  </footer>
+</body>
+</html>
